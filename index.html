@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pracovní dashboard — návrh</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <strong>Pracovní dashboard</strong>
+        <span>Návrh pro Tomáše Dudu</span>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="Hlavní nabídka">
+      <a href="#dashboard" data-page="dashboard">Dashboard</a>
+      <a href="#matice" data-page="matice">Matice dovedností</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="page-dashboard" class="page" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Denní a týdenní úkoly. Hotový úkol zezelená. Úkoly upravíte v nastavení na této stránce.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" data-toggle-settings="dashboard">Nastavení</button>
+      </div>
+
+      <div class="task-grid">
+        <article class="card">
+          <div class="card-head">
+            <h2>Denní úkoly</h2>
+            <span class="count" id="daily-count"></span>
+          </div>
+          <ul class="task-list" id="daily-list"></ul>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h2>Týdenní úkoly</h2>
+            <span class="count" id="weekly-count"></span>
+          </div>
+          <ul class="task-list" id="weekly-list"></ul>
+        </article>
+      </div>
+
+      <section class="card settings" id="settings-dashboard" hidden>
+        <h2>Nastavení úkolů</h2>
+        <p class="hint">Přidejte, přejmenujte nebo smažte úkol. Změny se ukládají v tomto prohlížeči.</p>
+        <div class="settings-grid">
+          <div>
+            <h3>Denní úkoly</h3>
+            <form class="add-row" data-add-task="daily">
+              <input type="text" name="title" maxlength="80" placeholder="Nový denní úkol" required>
+              <button type="submit" class="btn">Přidat</button>
+            </form>
+            <ul class="edit-list" id="daily-edit"></ul>
+          </div>
+          <div>
+            <h3>Týdenní úkoly</h3>
+            <form class="add-row" data-add-task="weekly">
+              <input type="text" name="title" maxlength="80" placeholder="Nový týdenní úkol" required>
+              <button type="submit" class="btn">Přidat</button>
+            </form>
+            <ul class="edit-list" id="weekly-edit"></ul>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="page-matice" class="page" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Matice dovedností</h1>
+          <p>Zaměstnanci a stroje nebo technologie. Úroveň 1 znamená bez školení, úroveň 5 nejvyšší zkušenost.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" data-toggle-settings="matice">Nastavení</button>
+      </div>
+
+      <div class="legend" aria-label="Legenda úrovní">
+        <span class="lvl lvl-1">1 · Bez školení</span>
+        <span class="lvl lvl-2">2 · Základ</span>
+        <span class="lvl lvl-3">3 · Samostatně</span>
+        <span class="lvl lvl-4">4 · Pokročilý</span>
+        <span class="lvl lvl-5">5 · Nejvyšší</span>
+      </div>
+
+      <form class="filters card" id="matrix-filters">
+        <label>
+          Jméno
+          <input type="search" id="filter-name" placeholder="Filtrovat zaměstnance">
+        </label>
+        <label>
+          Technologie
+          <input type="search" id="filter-tech" placeholder="Filtrovat stroj nebo technologii">
+        </label>
+        <label>
+          Úroveň
+          <select id="filter-level">
+            <option value="">Všechny úrovně</option>
+            <option value="1">1 — Bez školení</option>
+            <option value="2">2 — Základ</option>
+            <option value="3">3 — Samostatně</option>
+            <option value="4">4 — Pokročilý</option>
+            <option value="5">5 — Nejvyšší</option>
+          </select>
+        </label>
+        <button type="button" class="btn btn-ghost" id="clear-filters">Zrušit filtry</button>
+      </form>
+
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="matrix" id="matrix-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="empty" id="matrix-empty" hidden>Žádný záznam neodpovídá filtrům.</p>
+      </div>
+
+      <section class="card settings" id="settings-matice" hidden>
+        <h2>Nastavení matice</h2>
+        <p class="hint">Jména přidávejte po jednom, nebo nahrajte textový soubor s jedním názvem na řádek. Stejně postupujte u technologií.</p>
+        <div class="settings-grid">
+          <div>
+            <h3>Zaměstnanci</h3>
+            <form class="add-row" id="add-employee">
+              <input type="text" name="name" maxlength="60" placeholder="Jméno zaměstnance" required>
+              <button type="submit" class="btn">Přidat</button>
+            </form>
+            <label class="file-label">
+              Import ze souboru
+              <input type="file" id="import-employees" accept=".txt,text/plain">
+            </label>
+            <ul class="edit-list" id="employee-edit"></ul>
+          </div>
+          <div>
+            <h3>Stroje a technologie</h3>
+            <form class="add-row" id="add-tech">
+              <input type="text" name="name" maxlength="60" placeholder="Název technologie" required>
+              <button type="submit" class="btn">Přidat</button>
+            </form>
+            <label class="file-label">
+              Import ze souboru
+              <input type="file" id="import-techs" accept=".txt,text/plain">
+            </label>
+            <ul class="edit-list" id="tech-edit"></ul>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    Klikací návrh. Data zůstávají jen v tomto prohlížeči.
+    Tento program je svobodný software podle GNU GPL v3 a je bez jakékoli záruky.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
